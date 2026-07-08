@@ -1,0 +1,6 @@
+# lệnh để install file: "pip install -r requirements.txt"
+
+requests==2.32.3
+markdownify==0.14.1
+beautifulsoup4==4.12.3
+openai
