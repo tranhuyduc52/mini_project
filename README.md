@@ -58,6 +58,8 @@ The pipeline will:
 ---
 
 ## Chunking Strategy
+At first, i tried to split articles into multiple chunks based on heading markdown, but later i realized that i still have to check for updated
+article and new article that are uploaded from to the platform -> hard to delete the old chunks and add new one. So i decide to use the following strategy:
 
 Markdown files are uploaded directly to the OpenAI Vector Store.
 
