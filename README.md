@@ -68,6 +68,7 @@ Instead of manually splitting documents, this project relies on OpenAI File Sear
 ---
 
 ## Daily Job Logs
+I don't have budget to deploy on DigitalOcean, however i'll demo the cronjob feature in my video.
 
 Daily execution logs and synchronization statistics are available in:
 
@@ -90,6 +91,6 @@ Example summary:
 ---
 
 ## Assistant Screenshot
-I don't have money to demo on openAI platform so i use google AI studio instead
+I don't have budget to demo on openAI platform so i use google AI studio instead
 
 ![Ảnh demo tính năng](img/ai_chat.png)
