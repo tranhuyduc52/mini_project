@@ -58,6 +58,8 @@ The pipeline will:
 ---
 
 ## Chunking Strategy
+At first, i tried to split articles into multiple chunks based on heading markdown, but later i realized that i still have to check for updated
+article and new article that are uploaded from to the platform -> hard to delete the old chunks and add new one. So i decide to use the following strategy:
 
 Markdown files are uploaded directly to the OpenAI Vector Store.
 
@@ -66,6 +68,7 @@ Instead of manually splitting documents, this project relies on OpenAI File Sear
 ---
 
 ## Daily Job Logs
+I don't have budget to deploy on DigitalOcean, however i'll demo the cronjob feature in my video.
 
 Daily execution logs and synchronization statistics are available in:
 
@@ -88,6 +91,6 @@ Example summary:
 ---
 
 ## Assistant Screenshot
-I don't have money to demo on openAI platform so i use google AI studio instead
+I don't have budget to demo on openAI platform so i use google AI studio instead
 
 ![Ảnh demo tính năng](img/ai_chat.png)

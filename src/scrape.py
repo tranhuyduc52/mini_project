@@ -2,25 +2,19 @@ import os
 import re
 import requests
 from markdownify import markdownify as md
+from bs4 import BeautifulSoup
 from pathlib import Path
 from dataclasses import dataclass
-
 
 @dataclass
 class Article:
 
     id: int
-
     title: str
-
     slug: str
-
     html_url: str
-
     updated_at: str
-
     body: str
-
 
 BASE_URL = "https://support.optisigns.com"
 API_URL = f"{BASE_URL}/api/v2/help_center/en-us/articles.json"
@@ -44,7 +38,6 @@ def clean_html(html: str):
     Remove scripts/styles if any.
     The Zendesk API body is already quite clean.
     """
-    from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(html, "html.parser")
 
@@ -114,25 +107,23 @@ def fetch_articles(limit: int | None = None) -> list[Article]:
 def save_article(article: Article):
 
     markdown = html_to_markdown(article.body)
-
     path = OUTPUT_DIR / f"{article.slug}.md"
 
     with open(
-
         path,
-
         "w",
-
         encoding="utf-8",
-
     ) as f:
-
         f.write(
-
             f"# {article.title}\n\n"
-
         )
-
         f.write(markdown)
 
     return path
+
+if __name__ == "__main__":
+
+    articles = fetch_articles(30)
+    
+    for article in articles:
+        save_article(article)
