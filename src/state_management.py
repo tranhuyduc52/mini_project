@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-STATE_FILE = BASE_DIR / "app/state.json"
+STATE_FILE = BASE_DIR / "src/state.json"
 
 
 def load_state() -> dict:

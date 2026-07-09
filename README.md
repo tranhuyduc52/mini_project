@@ -44,7 +44,7 @@ API_KEY=your_openai_api_key
 Execute one sync cycle:
 
 ```bash
-python app/main.py
+python src/main.py
 ```
 
 The pipeline will:
@@ -70,7 +70,7 @@ Instead of manually splitting documents, this project relies on OpenAI File Sear
 Daily execution logs and synchronization statistics are available in:
 
 ```text
-last_run.json
+src/last_run.json
 ```
 
 Example summary:
@@ -88,9 +88,6 @@ Example summary:
 ---
 
 ## Assistant Screenshot
+I don't have money to demo on openAI platform so i use google AI studio instead
 
-Include a screenshot showing the assistant answering:
-
-> **How do I add a YouTube video?**
-
-The response should include citations referencing the uploaded OptiSigns documentation.
+![Ảnh demo tính năng](img/ai_chat.png)

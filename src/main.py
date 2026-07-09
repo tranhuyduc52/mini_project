@@ -6,6 +6,7 @@ import logging
 import sys
 from datetime import datetime, timezone
 
+from config import ARTICLE_LIMIT
 import scrape
 import state_management
 import upload_vector_store
@@ -17,7 +18,6 @@ logging.basicConfig(
 )
 log = logging.getLogger("optisigns-sync")
 
-ARTICLE_LIMIT = 50  
 # Special key stored inside state.json to remember which vector store we use.
 VECTOR_STORE_KEY = "_vector_store_id"
 
