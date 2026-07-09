@@ -1,1 +1,11 @@
+# Chặn toàn bộ thư mục __pycache__ ở bất kỳ cấp nào trong dự án
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# (Bổ sung thêm nếu cần) Chặn môi trường ảo Python
+.venv/
+venv/
+env/
 .env

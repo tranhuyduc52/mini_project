@@ -3,4 +3,11 @@
 requests==2.32.3
 markdownify==0.14.1
 beautifulsoup4==4.12.3
-openai
+
+openai>=1.40.0
+python-dotenv>=1.0.1
+
+langchain-core>=0.3.0
+langchain-text-splitters>=0.3.0
+
+tiktoken>=0.7.0
