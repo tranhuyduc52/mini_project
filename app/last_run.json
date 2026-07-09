@@ -1,0 +1,11 @@
+{
+  "started_at": "2026-07-09T14:00:48.050210+00:00",
+  "duration_seconds": 74.7,
+  "vector_store_id": "vs_6a4fa990b84c8191914591e096d6aca0",
+  "total_source_articles": 50,
+  "added": 50,
+  "updated": 0,
+  "skipped": 0,
+  "removed": 0,
+  "failed": 0
+}

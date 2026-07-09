@@ -2,15 +2,35 @@ import os
 import re
 import requests
 from markdownify import markdownify as md
+from pathlib import Path
+from dataclasses import dataclass
+
+
+@dataclass
+class Article:
+
+    id: int
+
+    title: str
+
+    slug: str
+
+    html_url: str
+
+    updated_at: str
+
+    body: str
+
 
 BASE_URL = "https://support.optisigns.com"
 API_URL = f"{BASE_URL}/api/v2/help_center/en-us/articles.json"
 
-OUTPUT_DIR = "articles"
-TARGET_COUNT = 30
+OUTPUT_DIR = (
+    Path(__file__).resolve().parent.parent
+    / "articles"
+)
 
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-
+OUTPUT_DIR.mkdir(exist_ok=True)
 
 def slugify(text: str):
     text = text.lower()
@@ -45,42 +65,74 @@ def html_to_markdown(html: str):
     return markdown.strip()
 
 
-saved = 0
-url = API_URL + "?per_page=100"
+def fetch_articles(limit: int | None = None) -> list[Article]:
+    """
+    Fetch articles from the Zendesk Help Center.
 
-while url and saved < TARGET_COUNT:
+    Args:
+        limit:
+            Number of articles to fetch.
+            None -> fetch all articles.
+    """
 
-    print(f"Fetching: {url}")
+    articles = []
 
-    r = requests.get(url)
-    r.raise_for_status()
+    url = f"{API_URL}?per_page=100"
 
-    data = r.json()
+    while url:
 
-    for article in data["articles"]:
+        print(f"Fetching {url}")
 
-        title = article["title"]
-        body = article["body"]
+        response = requests.get(url)
+        response.raise_for_status()
 
-        slug = article.get("html_url", "").split("/")[-1]
+        data = response.json()
 
-        if not slug:
-            slug = slugify(title)
+        for item in data["articles"]:
 
-        filename = os.path.join(OUTPUT_DIR, f"{slug}.md")
+            slug = item["html_url"].split("/")[-1]
 
-        markdown = html_to_markdown(body)
+            articles.append(
+                Article(
+                    id=item["id"],
+                    title=item["title"],
+                    slug=slug,
+                    html_url=item["html_url"],
+                    updated_at=item["updated_at"],
+                    body=item["body"],
+                )
+            )
 
-        with open(filename, "w", encoding="utf-8") as f:
-            f.write(f"# {title}\n\n")
-            f.write(markdown)
+            # Stop immediately once enough articles have been collected
+            if limit is not None and len(articles) >= limit:
+                return articles
 
-        saved += 1
-        print(f"[{saved}] Saved -> {filename}")
+        url = data["next_page"]
 
-        if saved >= TARGET_COUNT:
-            break
+    return articles
 
-    url = data.get("next_page")
+def save_article(article: Article):
 
-print(f"\nDone. Saved {saved} articles.")
+    markdown = html_to_markdown(article.body)
+
+    path = OUTPUT_DIR / f"{article.slug}.md"
+
+    with open(
+
+        path,
+
+        "w",
+
+        encoding="utf-8",
+
+    ) as f:
+
+        f.write(
+
+            f"# {article.title}\n\n"
+
+        )
+
+        f.write(markdown)
+
+    return path
